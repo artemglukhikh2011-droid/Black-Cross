@@ -23,22 +23,7 @@ fun main() {
     var round = 0
     while (player.isAlive() && monsters.any { it.isAlive() }) {
         round++
-        println("--- Round $round ---")
-        printMap(map, player, monsters)
-
-        printPlayerStatus(player)
-        printMonsterStatus(monsters)
-        printRandomOgureMessage(player)
-        applyWyvernPoison(player)   // Potion is working
-
-        // playerturn
-        playerTurn(map, player, monsters)
-
-        // monsterturn
-        monstersTurn(map, player, monsters)
-
-
-        monsters.removeAll { !it.isAlive() }
+        playRound(round, map, player, monsters)
 
 
 
